@@ -28,6 +28,10 @@
   .btn-ghost { background: transparent; color: #e6d3a3; border-color: rgba(201,167,92,0.45); }
   .btn-ghost:hover { background: rgba(201,167,92,0.1); }
   .note { margin-top: 16px; font-size: 12px; color: rgba(237,230,214,0.5); }
+  .read { margin-top: 18px; font-size: 14px; line-height: 1.6; color: rgba(237,230,214,0.8); }
+  .read a { display: inline-block; padding: 8px 4px; color: #e6d3a3; font-weight: 500; text-decoration: underline; text-decoration-color: rgba(201,167,92,0.7); text-underline-offset: 4px; }
+  .read a:hover { color: #f3ecdd; }
+  .read a:focus-visible { outline: 2px solid #c9a75c; outline-offset: 2px; border-radius: 4px; }
 
   /* ── Step 05: same language as the gospel cards ── */
   .step5 { background: #14263f; display: flex; align-items: center; gap: 2rem; min-height: 230px; cursor: pointer; transition: background 0.3s; }
@@ -66,6 +70,7 @@
       <button class="btn btn-ghost" type="button" data-msg="tc-questions">I still have questions</button>
     </div>
     <p class="note">We'd love to celebrate with you or help with your questions — it takes less than a minute.</p>
+    <p class="read">New to the Bible? <a href="https://www.bible.com/bible/3034/JHN.1.BSB" target="_blank" rel="noopener noreferrer">Start reading the Gospel of John</a></p>
   </section>
 
   <section class="panel step5" data-msg="tc-see-map" role="button" tabindex="0" aria-labelledby="step5-title">
