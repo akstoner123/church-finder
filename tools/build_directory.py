@@ -143,7 +143,7 @@ def page(title, desc, canonical, body, crumbs="", ld=None):
 {body}
 </main>
 <footer>
-<p>Truths Calling lists churches that publicly affirm the gospel of Jesus Christ, based on their own websites and conservative, confessional church directories. A listing is not an endorsement; please visit a church's website and talk with its leaders. See something that should change? <a href="{MAIN}/#connect">Let us know</a>.</p>
+<p>Truths Calling lists churches that publicly affirm the gospel of Jesus Christ, based on their own websites and conservative, confessional church directories. A listing is not an endorsement; please visit a church's website and talk with its leaders. See a church we should add, correct or remove? <a href="{MAIN}/add-or-remove-a-church">Let us know</a>.</p>
 <p><a href="{MAIN}/what-is-the-gospel">What is the gospel?</a> · <a href="{MAIN}/statement-of-faith">Statement of Faith</a> · <a href="{MAIN}/privacy-policy">Privacy Policy</a> · Updated {TODAY}</p>
 </footer>
 </body>
