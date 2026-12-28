@@ -29,7 +29,7 @@
   .gospel-panel {
     position: relative;
     overflow: hidden;
-    min-height: 226px;
+    min-height: var(--row, 226px);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -37,7 +37,7 @@
     cursor: default;
     transition: min-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .gospel-panel.p1 { background: #1b2a3c; grid-column: 1 / -1; min-height: 170px; }
+  .gospel-panel.p1 { background: #1b2a3c; grid-column: 1 / -1; min-height: var(--top, 170px); }
   .gospel-panel.p2 { background: #12243f; }
   .gospel-panel.p3 { background: #1d1e2e; }
   .gospel-panel.p4 { background: #10262e; }
@@ -198,6 +198,12 @@
     }
     .gospel-panel.expanded::after { opacity: 0; }
   }
+
+  /* ── Shorter computer screens ── */
+  .short .gospel-panel { padding: 1.4rem 1.75rem; }
+  .short .gospel-panel .title { font-size: 24px; }
+  .short .gospel-panel .icon-wrap { width: 40px; height: 40px; top: 1rem; right: 1rem; }
+  .short .gospel-panel .symbol { height: 85%; width: auto; }
 
   /* ── Narrow windows (any device): one column ── */
   @media (max-width: 600px) {
@@ -381,6 +387,16 @@
         if (!isOpen) panel.classList.add('expanded');
       });
     });
+  }
+
+  // Computers: size the cards so all five sit above the homepage's Next button.
+  // 125 = browser bars, 76 = site menu, 100 = opening line, 92 = Next button.
+  if (window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 601px)').matches) {
+    var room = Math.max(424, Math.min(628, window.screen.availHeight - 125 - 76 - 100 - 92)) - 6;
+    var row = Math.floor(room * 0.363);
+    if (row < 200) document.documentElement.classList.add('short');
+    document.documentElement.style.setProperty('--row', row + 'px');
+    document.documentElement.style.setProperty('--top', (room - 2 * row) + 'px');
   }
 
   // Tell the page embedding this diagram how tall it is, so the frame can
