@@ -390,9 +390,9 @@
   }
 
   // Computers: size the cards so all five sit above the homepage's Next button.
-  // 125 = browser bars, 76 = site menu, 100 = opening line, 92 = Next button.
+  // 125 = browser bars, 76 = site menu, 133 = opening line, 92 = Next button.
   if (window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 601px)').matches) {
-    var room = Math.max(424, Math.min(628, window.screen.availHeight - 125 - 76 - 100 - 92)) - 6;
+    var room = Math.max(360, Math.min(628, window.screen.availHeight - 125 - 76 - 133 - 92)) - 6;
     var row = Math.floor(room * 0.363);
     if (row < 200) document.documentElement.classList.add('short');
     document.documentElement.style.setProperty('--row', row + 'px');
