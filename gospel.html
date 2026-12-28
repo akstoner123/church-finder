@@ -29,7 +29,7 @@
   .gospel-panel {
     position: relative;
     overflow: hidden;
-    min-height: 300px;
+    min-height: 226px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -37,10 +37,11 @@
     cursor: default;
     transition: min-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .gospel-panel.p1 { background: #12243f; }
-  .gospel-panel.p2 { background: #1d1e2e; }
-  .gospel-panel.p3 { background: #10262e; }
-  .gospel-panel.p4 { background: #18193a; }
+  .gospel-panel.p1 { background: #1b2a3c; grid-column: 1 / -1; min-height: 170px; }
+  .gospel-panel.p2 { background: #12243f; }
+  .gospel-panel.p3 { background: #1d1e2e; }
+  .gospel-panel.p4 { background: #10262e; }
+  .gospel-panel.p5 { background: #18193a; }
 
   /* Overlay */
   .gospel-panel .panel-overlay {
@@ -127,9 +128,13 @@
     margin-top: 5px;
   }
 
+  .gospel-panel.p1 .symbol { left: 68%; }
+  .gospel-panel.p1 .body-text { max-width: 760px; }
+
   /* ── Desktop hover states ── */
   @media (hover: hover) and (pointer: fine) {
-    .gospel-panel:hover { min-height: 440px; }
+    .gospel-panel:hover { min-height: 400px; }
+    .gospel-panel.p1:hover { min-height: 300px; }
     .gospel-panel:hover .panel-overlay {
       background: linear-gradient(to top, rgba(11,26,48,1) 0%, rgba(11,26,48,0.88) 100%);
     }
@@ -197,7 +202,11 @@
   /* ── Narrow windows (any device): one column ── */
   @media (max-width: 600px) {
     .gospel-grid { grid-template-columns: 1fr; }
-    .gospel-panel { min-height: 200px; }
+    .gospel-panel, .gospel-panel.p1 { min-height: 180px; }
+  }
+
+  @media (max-width: 760px) {
+    .gospel-panel.p1 .symbol { left: 46%; top: 36%; width: 170px; height: 57px; }
   }
 
   /* ── Narrow phones ── */
@@ -212,11 +221,39 @@
 <section class="gospel-section">
   <div class="gospel-grid">
 
-    <!-- Panel 1 -->
+    <!-- Panel 1: creation. Same two circles as panel 2, joined by an unbroken line. -->
     <div class="gospel-panel p1">
       <div class="panel-overlay"></div>
+      <svg class="symbol" width="330" height="110" viewBox="0 0 330 110" fill="none" aria-hidden="true">
+        <circle cx="50" cy="55" r="34" fill="#c9a75c" opacity="0.85"></circle>
+        <line x1="84" y1="55" x2="246" y2="55" stroke="#c9a75c" stroke-width="9"></line>
+        <circle cx="280" cy="55" r="34" stroke="#8fb0e0" stroke-width="9"></circle>
+      </svg>
+      <div class="icon-wrap" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="38" r="24" fill="#c9a75c"></circle>
+          <line x1="100" y1="60" x2="100" y2="140" stroke="#c9a75c" stroke-width="10"></line>
+          <circle cx="100" cy="162" r="22" stroke="#aab4c4" stroke-width="10"></circle>
+        </svg>
+      </div>
+      <div class="content">
+        <span class="num">01 — The beginning</span>
+        <h2 class="title">God created everything, and it was good</h2>
+        <div class="reveal">
+          <p class="body-text">God made the heavens, the earth and everything that lives. He made the first man and woman in His own image, and they lived in a perfect relationship with Him. Nothing was broken.</p>
+          <blockquote class="verse">
+            “And God looked upon all that He had made, and indeed, it was very good.”
+            <cite class="ref">Genesis 1:31</cite>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="gospel-panel p2">
+      <div class="panel-overlay"></div>
       <!-- watermark -->
-      <svg class="symbol" width="220" height="220" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <svg class="symbol" width="180" height="180" viewBox="0 0 200 200" fill="none" aria-hidden="true">
         <circle cx="100" cy="38" r="28" stroke="#8fb0e0" stroke-width="8"></circle>
         <line x1="100" y1="66" x2="100" y2="134" stroke="#c04030" stroke-width="8" stroke-dasharray="16 10"></line>
         <circle cx="100" cy="162" r="28" stroke="#aab4c4" stroke-width="8"></circle>
@@ -230,22 +267,22 @@
         </svg>
       </div>
       <div class="content">
-        <span class="num">01 — The problem</span>
-        <h2 class="title">Something is broken between us and God</h2>
+        <span class="num">02 — The fall</span>
+        <h2 class="title">Sin entered through the first man and woman</h2>
         <div class="reveal">
-          <p class="body-text">We all do wrong. That wrongdoing — the Bible calls it sin — creates a wall between us and God. Nobody is exempt.</p>
+          <p class="body-text">Adam and Eve turned away from the God who made them, and that perfect relationship was broken. All of their descendants have been born into sin ever since, and that includes every one of us.</p>
           <blockquote class="verse">
-            For all have sinned and fall short of the glory of God.
-            <cite class="ref">Romans 3:23</cite>
+            “Sin entered the world through one man, and death through sin, so also death was passed on to all men, because all sinned.”
+            <cite class="ref">Romans 5:12</cite>
           </blockquote>
         </div>
       </div>
     </div>
 
-    <!-- Panel 2 -->
-    <div class="gospel-panel p2">
+    <!-- Panel 3 -->
+    <div class="gospel-panel p3">
       <div class="panel-overlay"></div>
-      <svg class="symbol" width="220" height="220" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <svg class="symbol" width="180" height="180" viewBox="0 0 200 200" fill="none" aria-hidden="true">
         <circle cx="100" cy="28" r="22" fill="#c9a75c" opacity="0.9"></circle>
         <line x1="100" y1="50" x2="100" y2="86" stroke="#c9a75c" stroke-width="8" stroke-dasharray="12 8"></line>
         <rect x="54" y="88" width="92" height="36" rx="8" stroke="#c04030" stroke-width="8"></rect>
@@ -262,22 +299,22 @@
         </svg>
       </div>
       <div class="content">
-        <span class="num">02 — The consequence</span>
-        <h2 class="title">That separation has a cost</h2>
+        <span class="num">03 — The justice</span>
+        <h2 class="title">God grieved over sin, and evil must be answered</h2>
         <div class="reveal">
-          <p class="body-text">Left unfixed, sin leads to permanent separation from God. But the same verse that says that also offers a way out — a free gift.</p>
+          <p class="body-text">Our sin grieved God. Because He is holy and good, He would not overlook evil or pretend it did not matter. Justice had to be done, and what sin earns is death and separation from Him.</p>
           <blockquote class="verse">
-            The wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord.
+            “For the wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord.”
             <cite class="ref">Romans 6:23</cite>
           </blockquote>
         </div>
       </div>
     </div>
 
-    <!-- Panel 3 -->
-    <div class="gospel-panel p3">
+    <!-- Panel 4 -->
+    <div class="gospel-panel p4">
       <div class="panel-overlay"></div>
-      <svg class="symbol" width="220" height="220" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <svg class="symbol" width="180" height="180" viewBox="0 0 200 200" fill="none" aria-hidden="true">
         <rect x="82" y="14" width="36" height="172" rx="8" fill="#8fd1a6" opacity="0.75"></rect>
         <rect x="24" y="56" width="152" height="36" rx="8" fill="#8fd1a6" opacity="0.6"></rect>
       </svg>
@@ -288,22 +325,22 @@
         </svg>
       </div>
       <div class="content">
-        <span class="num">03 — The solution</span>
-        <h2 class="title">God sent Jesus to pay what we owed</h2>
+        <span class="num">04 — The mercy</span>
+        <h2 class="title">God took our punishment upon Himself</h2>
         <div class="reveal">
-          <p class="body-text">Jesus took the punishment for our sin when he died on the cross — then rose from the dead. He did it before you ever asked. That is what love looks like.</p>
+          <p class="body-text">God the Son became a man, Jesus Christ. He lived without sin, died on the cross in our place, and rose from the dead. At the cross, justice was fully done and mercy was fully given.</p>
           <blockquote class="verse">
-            While we were still sinners, Christ died for us.
+            “But God proves His love for us in this: While we were still sinners, Christ died for us.”
             <cite class="ref">Romans 5:8</cite>
           </blockquote>
         </div>
       </div>
     </div>
 
-    <!-- Panel 4 -->
-    <div class="gospel-panel p4">
+    <!-- Panel 5 -->
+    <div class="gospel-panel p5">
       <div class="panel-overlay"></div>
-      <svg class="symbol" width="220" height="220" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <svg class="symbol" width="180" height="180" viewBox="0 0 200 200" fill="none" aria-hidden="true">
         <circle cx="100" cy="100" r="82" stroke="#b3a6ea" stroke-width="8" opacity="0.6"></circle>
         <circle cx="100" cy="100" r="56" fill="#b3a6ea" opacity="0.1"></circle>
         <path d="M62 100 L86 126 L142 68" stroke="#b3a6ea" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -316,12 +353,12 @@
         </svg>
       </div>
       <div class="content">
-        <span class="num">04 — Your move</span>
-        <h2 class="title">Turn, believe, and be saved</h2>
+        <span class="num">05 — The open hand</span>
+        <h2 class="title">God offers you forgiveness</h2>
         <div class="reveal">
-          <p class="body-text">Repentance means turning — away from sin and toward God. Not perfection, just a genuine change of direction. Pair that with trusting Jesus as Lord and the door is open right now.</p>
+          <p class="body-text">God holds out an open hand of forgiveness. You cannot earn this mercy; you can only receive it. Turn from your sin and trust in Jesus as your Savior and Lord, and it is yours.</p>
           <blockquote class="verse">
-            Declare "Jesus is Lord" and believe God raised him from the dead, and you will be saved.
+            “If you confess with your mouth, ‘Jesus is Lord,’ and believe in your heart that God raised Him from the dead, you will be saved.”
             <cite class="ref">Romans 10:9</cite>
           </blockquote>
         </div>
