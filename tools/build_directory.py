@@ -137,13 +137,13 @@ def page(title, desc, canonical, body, crumbs="", ld=None):
 <style>{CSS}</style>
 {lds}</head>
 <body>
-<header><a class="brand" href="{MAIN}/">Truths Calling</a><a href="{MAIN}/">Search the church map</a></header>
+<header><a class="brand" href="{MAIN}/">Truth’s Calling</a><a href="{MAIN}/">Search the church map</a></header>
 <main>
 {crumbs}
 {body}
 </main>
 <footer>
-<p>Truths Calling lists churches that publicly affirm the gospel of Jesus Christ, based on their own websites and conservative, confessional church directories. A listing is not an endorsement; please visit a church's website and talk with its leaders. See a church we should add, correct or remove? <a href="{MAIN}/add-or-remove-a-church">Let us know</a>.</p>
+<p>Truth’s Calling lists churches that publicly affirm the gospel of Jesus Christ, based on their own websites and conservative, confessional church directories. A listing is not an endorsement; please visit a church's website and talk with its leaders. See a church we should add, correct or remove? <a href="{MAIN}/add-or-remove-a-church">Let us know</a>.</p>
 <p><a href="{MAIN}/what-is-the-gospel">What is the gospel?</a> · <a href="{MAIN}/statement-of-faith">Statement of Faith</a> · <a href="{MAIN}/privacy-policy">Privacy Policy</a> · Updated {TODAY}</p>
 </footer>
 </body>
@@ -258,7 +258,7 @@ def main():
                "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
                               "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": church_ld(c, "US")}
                                                   for i, c in enumerate(sorted(items, key=lambda c: str(c.get("name") or "").lower()))]}}]
-        write(os.path.join(OUT, "us", fn + ".html"), page(f"{title} – Truths Calling", desc, url, body, crumbs, ld))
+        write(os.path.join(OUT, "us", fn + ".html"), page(f"{title} – Truth’s Calling", desc, url, body, crumbs, ld))
 
     # Other countries: one page each
     country_links = []
@@ -282,22 +282,22 @@ def main():
                "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
                               "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": church_ld(c, cc)}
                                                   for i, c in enumerate(items)]}}]
-        write(os.path.join(OUT, fn + ".html"), page(f"{title} – Truths Calling", desc, url, body, crumbs, ld))
+        write(os.path.join(OUT, fn + ".html"), page(f"{title} – Truth’s Calling", desc, url, body, crumbs, ld))
 
     total = len(churches)
     n_countries = len(by_country) + (1 if us else 0)
     title = "Browse gospel-preaching churches by state and country"
     desc = f"A free directory of {total:,} churches in {n_countries} countries that publicly affirm the gospel of Jesus Christ. Browse by U.S. state or by country."
     body = (f"<h1>{e(title)}</h1>"
-            f'<p class="lead">Truths Calling is a free directory of {total:,} churches in {n_countries} countries that publicly affirm the gospel of Jesus Christ. '
+            f'<p class="lead">Truth’s Calling is a free directory of {total:,} churches in {n_countries} countries that publicly affirm the gospel of Jesus Christ. '
             "Each church is listed from conservative, confessional church directories and has its own website. Choose a state or country below, "
             f'or <a href="{MAIN}/">search the map</a> by city, postcode or your location.</p>'
             f'<h2>United States</h2><ul class="grid">{"".join(state_links)}</ul>'
             f'<h2>Other countries</h2><ul class="grid">{"".join(country_links)}</ul>')
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc,
            "url": f"{BASE}/", "isPartOf": {"@id": f"{MAIN}/#website"}, "publisher": org}]
-    crumbs = f'<nav class="crumbs"><a href="{MAIN}/">Truths Calling</a> › Browse churches</nav>'
-    write(os.path.join(OUT, "index.html"), page(f"{title} – Truths Calling", desc, f"{BASE}/", body, crumbs, ld))
+    crumbs = f'<nav class="crumbs"><a href="{MAIN}/">Truth’s Calling</a> › Browse churches</nav>'
+    write(os.path.join(OUT, "index.html"), page(f"{title} – Truth’s Calling", desc, f"{BASE}/", body, crumbs, ld))
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{e(u)}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls]
